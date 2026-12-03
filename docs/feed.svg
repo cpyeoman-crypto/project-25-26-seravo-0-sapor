@@ -9,12 +9,12 @@
 <rect x="18" y="146" width="744" height="90" rx="10" fill="#1b293d"/>
 <rect x="18" y="146" width="5" height="90" rx="2.5" fill="#ffc266"/>
 <text x="36" y="172" font-family="system-ui,sans-serif" font-size="15" font-weight="bold" fill="#e8edf5">📋 fleet · FLEET LINK SPEED · ATTENTION</text>
-<text x="36" y="194" font-family="system-ui,sans-serif" font-size="12.5" fill="#bac8dc">fleet - priority 4 - 10 min ago</text>
+<text x="36" y="194" font-family="system-ui,sans-serif" font-size="12.5" fill="#bac8dc">fleet - priority 4 - 15 min ago</text>
 <text x="36" y="218" font-family="system-ui,sans-serif" font-size="12" fill="#d5deeb">## 🏎️ FLEET LINK SPEED · ATTENTION - 🔐 Tailscale mesh peer not answering ping ### 🔐 Tailscale links </text>
 <rect x="18" y="246" width="744" height="90" rx="10" fill="#1b293d"/>
 <rect x="18" y="246" width="5" height="90" rx="2.5" fill="#ffc266"/>
 <text x="36" y="272" font-family="system-ui,sans-serif" font-size="15" font-weight="bold" fill="#e8edf5">📋 fleet · SPEED · DISHY POLL · ATTENTION</text>
-<text x="36" y="294" font-family="system-ui,sans-serif" font-size="12.5" fill="#bac8dc">fleet - priority 4 - 10 min ago</text>
+<text x="36" y="294" font-family="system-ui,sans-serif" font-size="12.5" fill="#bac8dc">fleet - priority 4 - 15 min ago</text>
 <text x="36" y="318" font-family="system-ui,sans-serif" font-size="12" fill="#d5deeb">## 🚀 SPEED · DISHY POLL · ATTENTION - ⏱️ High latency 880 ms - 🛸 Dishy alerts: installPending - 🔌 ga</text>
 <text x="24" y="364" font-family="system-ui,sans-serif" font-size="11" fill="#7f8ea6">identities and authorization masked - full text in live view - freshness not certified</text>
 </svg>
