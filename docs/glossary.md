@@ -7,7 +7,7 @@
 | Client | Any device that joins the mesh and has a role. |
 | Orchestrator | The central machine that runs the LLM, sandbox and short-term memory. |
 | Scout | A lightweight edge client that reports to the orchestrator. |
-| Enforcer | The gateway-edge security node. |
+| Enforcer | The router-edge security node. |
 | Archivist | The long-term, write-once vault for logs and history. |
 | Sandbox | An isolated network segment for untrusted or IoT devices. |
 | Subnet router | A machine that makes a local network reachable through the mesh. |

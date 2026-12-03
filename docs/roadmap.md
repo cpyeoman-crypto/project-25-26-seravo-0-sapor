@@ -1,6 +1,6 @@
 # Roadmap: clients to come
 
-Maintenance now has a [read-only local repository/evidence checker](monitoring-and-protection.md#local-project-maintenance); it does not implement the wider integrations below. **Rave remains planned and disabled** because no verified connector was found: exact interface, authentication and privacy prerequisites are still missing.
+Maintenance now has a [read-only local repository/evidence checker](monitoring-and-protection.md#local-project-maintenance); it does not implement the wider integrations below. **The controller adapter remains planned and disabled** because no verified connector was found: exact interface, authentication and privacy prerequisites are still missing.
 
 Status per client is in [fleet-clients.md](fleet-clients.md). This page groups what is still to build.
 
@@ -17,7 +17,7 @@ Details in [future-integrations.md](future-integrations.md): a second LLM (Serav
 
 ## Planned clients
 - **Edge enforcer in line:** a Dell OptiPlex micro-PC (candidate) with dual-uplink (satellite plus cellular) firewall, intrusion prevention, DNS filtering, transparent proxy, mirror telemetry, a fail-closed bypass cable and audible alarms.
-- **Backup travel router with cellular hotspot:** a second travel router (TP-Link) paired with a cellular hotspot, kept as a standby uplink for when the satellite service has problems. Adds an uplink-health probe, automatic failover testing and a push report. Exact model and plan `[REDACTED]`.
+- **Backup portable router with cellular hotspot:** a second portable router (TP-Link) paired with a cellular hotspot, kept as a standby uplink for when the satellite service has problems. Adds an uplink-health probe, automatic failover testing and a push report. Exact model and plan `[REDACTED]`.
 - **Controller migration:** the network controller moves into a container on the edge enforcer, with audible hardware-level alarms for physical intrusion.
 - **Long-term archivist machine:** a dedicated machine on its own isolated direct link, so the orchestrator has a fallback if its own drive fails.
 - **Internal auditor:** a small CPU-only model that reviews sandbox logs weekly.

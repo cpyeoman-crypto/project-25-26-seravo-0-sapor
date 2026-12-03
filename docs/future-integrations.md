@@ -10,9 +10,9 @@ Everything on this page is **planned or at idea stage**. Nothing here is live. E
 4. **State-change alerts only,** through the same ntfy pipeline. See [ntfy-alerts.md](ntfy-alerts.md).
 5. **Safety before convenience.** Anything that can affect heat, power or physical access needs a manual override that does not depend on the AI or the network.
 
-## Rave: planned, disabled
+## controller adapter: planned, disabled
 
-No verified Rave connector was found. Do not infer a product, API or operational integration from the name. Before implementing an adapter, identify the exact interface/product/version and read-only schema, the authentication/scopes/private credential and trust requirements, and the privacy/data-flow/retention/consent policy. These [exact outstanding prerequisites](monitoring-and-protection.md#connectors-and-rave) keep the maintenance connector disabled. Configuration metadata alone is not a connector or successful observation.
+No verified controller connector was found. Do not infer a product, API or operational integration from the name. Before implementing an adapter, identify the exact interface/product/version and read-only schema, the authentication/scopes/private credential and trust requirements, and the privacy/data-flow/retention/consent policy. These [exact outstanding prerequisites](monitoring-and-protection.md#controller-connector) keep the maintenance connector disabled. Configuration metadata alone is not a connector or successful observation.
 
 ## Overview
 
@@ -93,7 +93,7 @@ I have read "lindar" as LiDAR (laser ranging). If you meant something else, tell
 
 ## Future IoT aspirations
 
-The IoT segment today holds lights, cameras, plugs, a thermostat, a home-automation gateway, speakers, a TV and a printer. The aim is to grow it without growing the risk.
+The IoT segment today holds lights, cameras, plugs, a thermostat, a home-automation router, speakers, a TV and a printer. The aim is to grow it without growing the risk.
 
 | Aspiration | What it means |
 |---|---|
@@ -213,7 +213,7 @@ Machine makes and models, protocols and pairing keys, control endpoints, geofenc
 - **Why.** Keeps the network up through an outage, and tells the operator how much headroom there is for heavy jobs such as burst compute (see [roadmap.md](roadmap.md)).
 - **Fit.** Read-only monitoring first, reported by push: generation, storage level, grid state, and an alert when the network's own power is at risk. Later, load-aware scheduling: heavy local AI jobs when there is surplus power, and spare nodes put to sleep when there is not.
 - **Safety.** Automatic control of electrical equipment is out of scope until it has been designed with qualified help. A hardware override must always work without the network.
-- **Open.** Equipment, which readings are exposed locally, and what a power-loss plan looks like (the backup travel router and cellular hotspot on the [roadmap](roadmap.md) are part of it).
+- **Open.** Equipment, which readings are exposed locally, and what a power-loss plan looks like (the backup portable router and cellular hotspot on the [roadmap](roadmap.md) are part of it).
 
 ## How these tie to what exists
 

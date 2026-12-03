@@ -41,7 +41,7 @@ private config permissions/ownership and what happens on reinstallation or
 uninstall when managed files change or private data already exists. Do not claim
 there is a backup. Show the rollback plan before applying anything.
 Keep units disabled unless I explicitly approve the supported --enable path;
-the legacy install.sh wrapper never enables them. No live WoL, controller/Rave
+the legacy install.sh wrapper never enables them. No live WoL, controller or orchestrator
 connector activation, linger changes or unattended deployment. Installation is
 not lifecycle verification or fresh evidence. Wait for my review.
 ```
@@ -60,7 +60,7 @@ daily summary">.
 Environment:
 - Hub machine: <OS and version>, Python <version>, systemd user timers available: <yes/no>
 - Machines to watch (roles only, no secrets):
-  <name> | <role> | <OS> | <always on / sleeps / travels> | wake allowed: <yes/no>
+  <name> | <role> | <OS> | <always on / sleeps / moves> | wake allowed: <yes/no>
   ... one line per machine ...
 - Mesh or VPN overlay: <Tailscale / WireGuard / none>
 - Network controller: <TP-Link Omada / UniFi / none / unknown>
@@ -73,7 +73,7 @@ src/wol_healer.py,
 src/daily_status.py, src/project_monitor.py, config/*example*, systemd/*.
 
 The project monitor reads local files/evidence only. It does not run ingested
-commands or connect to Rave; Rave is planned/disabled until its exact interface,
+commands or connect to controller adapter; controller adapter is planned/disabled until its exact interface,
 authentication and privacy prerequisites are reviewed. Read SCRIPT_GUIDE.txt.
 
 Rules you must follow:

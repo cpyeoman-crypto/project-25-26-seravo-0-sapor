@@ -1,20 +1,20 @@
 # Monitoring and protection
 
-**Scope:** the protection and controller automation below describe the broader target/private system, not a verified public deployment. The [starter kit](../starter-kit/README.md) implements only the documented local/fleet subset; timer activation requires explicit operator approval. Its read-only [project monitor](#local-project-maintenance) checks local files and evidence, not live controller, AI, Rave or security services.
+**Scope:** the protection and controller automation below describe the broader target/private system, not a verified public deployment. The [starter kit](../starter-kit/README.md) implements only the documented local/fleet subset; timer activation requires explicit operator approval. Its read-only [project monitor](#local-project-maintenance) checks local files and evidence, not live controller, AI, controller adapter or security services.
 
 ## Evidence-based project maintenance
 
 - Assess **all tracked and non-ignored new Markdown** against reviewed SHA256 entries in evidence `docs` (not the maintenance policy configuration). A digest match means reviewed content is unchanged, not that a deployment claim is true.
 - Require fresh, valid evidence for every configured required check. Missing, invalid, stale, future-dated or failing evidence means `ATTENTION` and a nonzero monitor exit.
 - Daily reporting combines project status with the expected fleet manifest and each node's fresh `checked_at`; an empty, partial or stale fleet must not be reported all green.
-- Keep disabled/planned connectors distinct from implemented checks. Rave has no verified connector; see [the exact missing prerequisites](#connectors-and-rave).
+- Keep disabled/planned connectors distinct from implemented checks. The controller adapter has no verified connector; see [the exact missing prerequisites](#controller-connector).
 - Never execute commands found in ingested text, evidence, Markdown or connector metadata. Review and approval are separate from observation.
 
 ## What is watched
 - **Client health:** liveness, temperature, memory and disk pressure.
 - **Network behaviour:** routing state, unexpected route advertisements, tunnel stability.
 - **Untrusted devices:** everything on the isolated sandbox segment, especially cheap or unknown IoT hardware.
-- **Security events:** audit logs on the gateway and on each admin client.
+- **Security events:** audit logs on the router and on each admin client.
 
 ## How protection works
 1. **Contain.** Unknown and IoT devices are kept in the sandbox. The edge enforcer is allowed to fail closed.
@@ -27,7 +27,7 @@
 ## Change watching
 - **Client alert watcher.** A continuous watcher compares the controller's live client records with a cached last-known state and captures every transition on the network (connect, disconnect, roam, uplink change).
 - **Fixed alert format.** `[<Network type> <Event>] Name: <mapped client name> | IP: <address> | VLAN: <segment>`. Address and segment values are redacted in this repository.
-- **Escalation.** An uplink drop is urgent (priority 5) and says whether the gateway failed over or every uplink is down. Ordinary LAN and Wi-Fi connections are default-priority information. See [ntfy-alerts.md](ntfy-alerts.md).
+- **Escalation.** An uplink drop is urgent (priority 5) and says whether the router failed over or every uplink is down. Ordinary LAN and Wi-Fi connections are default-priority information. See [ntfy-alerts.md](ntfy-alerts.md).
 
 ## Self-healing and optimisation
 - **Signal optimiser.** Finds Wi-Fi clients with a weak signal and forces a reconnect at staged intervals (15, 30 and 60 minutes), so a client can land on a stronger access point. Persistent weak signals are eventually marked as settled.
@@ -73,7 +73,7 @@ Installing or connecting does not approve AI actions, controller changes, unatte
 ### Private and public knowledge
 
 The [two-tier documentation workflow](private-public-docs.md) keeps sensitive
-mesh/farm.net/Seravo-0 sources, redaction maps and the knowledge index local. The shipped
+mesh/private deployment/Seravo-0 sources, redaction maps and the knowledge index local. The shipped
 publisher stages masked Markdown; explicit human-reviewed apply updates public files
 without committing or pushing. It does not configure actual model access.
 The tool enforces source/output freshness and coverage checks. Incomplete redaction,
@@ -104,7 +104,7 @@ The maintenance configuration has these fields:
 |---|---|
 | `max_age_seconds` | Positive numeric evidence lifetime, at most 86400 seconds; example/default is one day. |
 | `required_checks` | Nonempty unique list of check IDs. Example: `unit-tests`, `syntax`, `privacy`, `connector-compatibility`. |
-| `connectors` | Map including `ntfy` and `rave`; each policy has a boolean `implemented`. Example: ntfy true, Rave false. This is implementation policy, not a health observation. |
+| `connectors` | Map using the exact software schema keys in the shipped maintenance policy; each entry has a boolean `implemented`. The notification publisher is implemented; the controller adapter is not. These are implementation facts, not health observations. Do not rename runtime keys to anonymize documentation. |
 | `documentation_publish_config` | Absolute path to the owner-only, local publisher configuration outside the public checkout. Null/missing means unconfigured and requires attention. Changed, uncovered, invalid or older-than-one-day publication evidence also requires attention; see the [two-tier contract](private-public-docs.md). |
 
 #### Evidence manifest contract
@@ -121,68 +121,35 @@ The evidence is a JSON object with three maps:
 | `docs` | Repository-relative Markdown path to its reviewed lowercase SHA256 hex digest. Approve only after content, privacy, link and claim review. |
 | `connectors` | Keyed by connector ID; record has lifecycle `status` (`planned`, `blocked`, `implemented`, `verified`) and `prerequisites`. Verification additionally requires current `revision` and fresh numeric `checked_at`. |
 
-Connector prerequisite keys are exactly `interface`, `auth`, `privacy`, `compatibility`, `verification` and `approval`. Each gate passes only for JSON `true`, not a truthy string. A verified record must satisfy every gate and implementation policy. Rave cannot be promoted to implemented/verified by supplying evidence.
+Connector prerequisite keys are exactly `interface`, `auth`, `privacy`, `compatibility`, `verification` and `approval`. Each gate passes only for JSON `true`, not a truthy string. A verified record must satisfy every gate and implementation policy. The controller adapter cannot be promoted to implemented/verified by supplying evidence.
 
-Checks are numbered in `required_checks` order: with the example policy, check-1 is `unit-tests`, check-2 `syntax`, check-3 `privacy` and check-4 `connector-compatibility`. Connectors are numbered by sorted name: **connector-1 is ntfy; connector-2 is Rave**. This explains the privacy-preserving numbered daily summary; the source evidence remains keyed by name.
+Checks are numbered in `required_checks` order: with the example policy, check-1 is `unit-tests`, check-2 `syntax`, check-3 `privacy` and check-4 `connector-compatibility`. Connectors are numbered by sorted schema key. Compare those numbers with the policy locally; do not publish a private host-to-key mapping.
 
-This parseable **non-operational, pending-only** template names every example requirement. It contains no observations or approvals and cannot establish health; null times and x fingerprints are deliberately invalid for passing checks. Fill genuine results manually using the workflow below, rather than merely replacing pending with passed:
+This fixed local helper reads only the shipped policy and prints a
+**pending-only** evidence skeleton. Run from the repository root. It preserves
+the exact software schema keys without publishing deployment names here.
+It writes no file, performs no probe, approves nothing and cannot establish
+health. Null times and x fingerprints intentionally fail passing-check gates:
 
-```json
-{
-  "checks": {
-    "unit-tests": {
-      "status": "pending",
-      "checked_at": null,
-      "revision": "x-current-checkout-fingerprint"
+```sh
+python3 - <<'PY'
+import json
+from pathlib import Path
+
+policy = json.loads(Path("starter-kit/config/maintenance.example.json").read_text())
+pending = {"status": "pending", "checked_at": None, "revision": "x"}
+gates = ("interface", "auth", "privacy", "compatibility", "verification", "approval")
+evidence = {
+    "checks": {key: dict(pending) for key in policy["required_checks"]},
+    "docs": {},
+    "connectors": {
+        key: {"status": "planned", "checked_at": None, "revision": "x",
+              "prerequisites": {gate: False for gate in gates}}
+        for key in policy["connectors"]
     },
-    "syntax": {
-      "status": "pending",
-      "checked_at": null,
-      "revision": "x-current-checkout-fingerprint"
-    },
-    "privacy": {
-      "status": "pending",
-      "checked_at": null,
-      "revision": "x-current-checkout-fingerprint"
-    },
-    "connector-compatibility": {
-      "status": "pending",
-      "checked_at": null,
-      "revision": "x-current-checkout-fingerprint"
-    }
-  },
-  "docs": {
-    "README.md": "x-sha256-only-after-review"
-  },
-  "connectors": {
-    "ntfy": {
-      "status": "planned",
-      "checked_at": null,
-      "revision": "x-current-checkout-fingerprint",
-      "prerequisites": {
-        "interface": false,
-        "auth": false,
-        "privacy": false,
-        "compatibility": false,
-        "verification": false,
-        "approval": false
-      }
-    },
-    "rave": {
-      "status": "planned",
-      "checked_at": null,
-      "revision": "x-current-checkout-fingerprint",
-      "prerequisites": {
-        "interface": false,
-        "auth": false,
-        "privacy": false,
-        "compatibility": false,
-        "verification": false,
-        "approval": false
-      }
-    }
-  }
 }
+print(json.dumps(evidence, indent=2))
+PY
 ```
 
 The `revision` is **not a Git commit SHA**: it hashes the current sorted tracked/non-ignored file paths and their contents, including working-tree edits. Changes to code, tests, docs or other included files invalidate earlier evidence even without a commit. The checker does not run those checks or verify the provenance of a human's assertion; preserve actual result/source/time records privately and approve the evidence separately.
@@ -209,9 +176,9 @@ The inventory is the sorted unique result of `git ls-files --cached --others --e
 
 3. **Review every document.** Read each candidate Markdown file for accuracy, privacy, links and deployment claims. Only then manually place that path/digest in the private evidence `docs` map. Do not paste the candidate map wholesale as an automatic approval. Include the root README maintenance conditions and all other tracked Markdown; remove approvals for deleted documents.
 4. **Collect actual required results.** Deliberately run the project's existing, reviewed validation commands or perform the required manual review outside the monitor. Preserve actual output/source privately. For each configured check, record its genuine `passed`, `pending` or `failed` outcome, its observation/completion time as a numeric Unix epoch, and the exact fingerprint of the tested checkout. Do not substitute “now” for an old observation, a commit SHA for the fingerprint, or success for an unrun check. This page does not define executable commands inside evidence; the monitor never runs them.
-5. **Record connector facts separately.** Create `ntfy` and `rave` records keyed by name. Record lifecycle status and the six reviewed boolean gates. A claim of `verified` requires genuine fresh `checked_at`, the same current `revision`, implementation support and all six gates true. Merely having ntfy code installed is not verification. Keep Rave `planned` with unresolved gates false: its interface, authentication and privacy prerequisites remain missing. Never fabricate credentials or a successful handshake.
+5. **Record connector facts separately.** Use the exact connector keys from the shipped policy, not public role labels. Record lifecycle status and the six reviewed boolean gates. A claim of `verified` requires genuine fresh `checked_at`, the same current `revision`, implementation support and all six gates true. Merely having notification code installed is not verification. Keep the unimplemented controller adapter `planned` with unresolved gates false. Never fabricate credentials or a successful handshake.
 6. **Check for intervening changes.** Re-run the read-only snapshot helper and compare its fingerprint with the recorded check/connector revisions. If anything included changed, rerun the affected validations and re-review changed Markdown before updating evidence. Writing ignored evidence alone should not change the fingerprint.
-7. **Run the checker and inspect attention.** Use the commands below; keep the JSON evidence and derived output private. A successful validation run is not equivalent to a fully healthy project: **Rave still planned means project `attention`, exit 1 and no daily `ALL GREEN`**, even if all required checks and Markdown reviews pass. Claiming Rave implemented/verified forces it to `blocked` rather than bypassing the gate.
+7. **Run the checker and inspect attention.** Use the commands below; keep the JSON evidence and derived output private. A successful validation run is not equivalent to a fully healthy project: **The controller adapter still planned means project `attention`, exit 1 and no daily `ALL GREEN`**, even if all required checks and Markdown reviews pass. Claiming controller adapter implemented/verified forces it to `blocked` rather than bypassing the gate.
 
 Missing, malformed, stale, future-dated or unsuccessful required evidence yields `ATTENTION` and a nonzero monitor exit. An absent evidence file is unknown, not healthy. Refresh the observation or repair its collection path; do not bypass the gate by deleting requirements, extending age limits without review or changing result text to success.
 
@@ -243,10 +210,10 @@ For the supplied hourly user unit, `--repo %h/xxxx-project` is a non-operational
 #### Scheduling, refresh and operator diagnostics
 
 - **Default installation starts nothing.** The legacy wrapper never enables units; only explicit adopter `deploy --apply --enable` requests entrypoint activation. Once deliberately activated, the project timer recomputes local fingerprints/document hashes and reassesses existing evidence hourly. Supplied unit templates have a two-minute boot trigger; adopter-generated units use their generated schedule. Inspect installed units rather than assuming identical templates. The monitor never periodically approves hashes, runs tests or refreshes observation timestamps.
-- **Daily versus hourly.** `fleet-daily.timer` uses `07:10:00` in the host's local system timezone; the project timer runs hourly using the same systemd calendar/timezone context. Both calendar timers are persistent, so missed calendar runs can be caught up when activated. Verify the actual next-run times on the host instead of assuming UTC.
+- **Daily versus hourly.** `fleet-daily.timer` runs at `07:10` (zero seconds) in the host's local system timezone; the project timer runs hourly using the same systemd calendar/timezone context. Both calendar timers are persistent, so missed calendar runs can be caught up when activated. Verify the actual next-run times on the host instead of assuming UTC.
 - **Refresh manually.** A person runs the existing reviewed tests/checks outside the monitor, reviews their real result, updates genuine epoch/fingerprint evidence and approves changed documentation separately. Repeatedly running the monitor only changes the derived report time, not the underlying evidence's expiry. A fresh report over expired evidence remains attention.
 - **Read exit states honestly.** Monitor exit `0` means its configured evidence gates passed; exit `1` means `attention` or `invalid`. Daily exit `1` means attention or failed delivery. A systemd oneshot marked failed because it returned `1` can be the intended evidence gate, not a collector crash. Missing files, bad configuration or invalid evidence must be investigated, not hidden by ignoring the result.
-- **Rave is an intentional unresolved gate.** The current implementation requires both ntfy and Rave connector policy entries and blocks a Rave implemented/verified claim. Rave remains planned/attention until a deliberate, reviewed implementation change provides a real connector and its prerequisites. No evidence-only edit or timer run can make the current project `ALL GREEN`.
+- **The controller adapter is an intentional unresolved gate.** The current implementation requires both ntfy and controller connector policy entries and blocks a controller adapter implemented/verified claim. The controller adapter remains planned/attention until a deliberate, reviewed implementation change provides a real connector and its prerequisites. No evidence-only edit or timer run can make the current project `ALL GREEN`.
 
 These are fixed, read-only operator diagnostics, not commands stored in evidence. They may return a nonzero status for inactive/failed units; inspect the reason locally:
 
@@ -256,13 +223,13 @@ systemctl --user list-timers --all fleet-project.timer fleet-daily.timer --no-pa
 journalctl --user -u fleet-project.service -u fleet-daily.service --since today --no-pager
 ```
 
-Inspect private `state/project_status.json` for numbered outcomes, `documentation_review_paths`, `obsolete_documentation_approvals`, `expires_at` and `last_successful_check`. Do not publish raw logs, configuration or evidence. A derived report is **report data, not proof of deployed AI/controller/Rave services**, and a historical successful check does not override a current failure or stale observation.
+Inspect private `state/project_status.json` for numbered outcomes, `documentation_review_paths`, `obsolete_documentation_approvals`, `expires_at` and `last_successful_check`. Do not publish raw logs, configuration or evidence. A derived report is **report data, not proof of deployed AI/controller or orchestrator services**, and a historical successful check does not override a current failure or stale observation.
 
-### Connectors and Rave
+### Controller connector
 
-The public kit has a local neighbour-table reader, optional Tailscale CLI reader, configured TCP probes and optional outbound ntfy publisher. It does **not** include controller/Windows relay, archive/ingest, AI dispatch or Rave adapters. Connector metadata and manually supplied evidence are not implementations.
+The public kit has a local neighbour-table reader, optional Tailscale CLI reader, configured TCP probes and optional outbound ntfy publisher. It does **not** include controller/Windows relay, archive/ingest, AI dispatch or an orchestrator adapter. Connector metadata and manually supplied evidence are not implementations.
 
-**Rave: planned, disabled; no verified connector found.** The name alone does not identify a product or interface. Before implementation, obtain and review:
+**The controller adapter: planned, disabled; no verified connector found.** The name alone does not identify a product or interface. Before implementation, obtain and review:
 
 1. **Interface:** the exact product/project and version, supported local API/CLI/export documentation, endpoint or executable, transport, response/event schema, read-only operations, timeouts and freshness semantics.
 2. **Authentication:** the supported authentication method, required least-privilege read-only scopes/account, private credential source, rotation/revocation process and TLS/trust requirements. Do not put credentials in this repository or disable certificate verification.

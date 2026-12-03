@@ -22,7 +22,7 @@ Background: [ntfy-alerts.md](ntfy-alerts.md). Timetable: [polling.md](polling.md
 - **Access point** `[REDACTED]`
 - **Network** `[REDACTED: isolated IoT segment]`
 
-*my-network · hub · 2026-01-01 08:02:11 UTC*
+*my-network · hub · 2026-01-01 08:02 UTC*
 ```
 
 ### Internet uplink dropped, traffic failed over
@@ -31,15 +31,15 @@ Background: [ntfy-alerts.md](ntfy-alerts.md). Timetable: [polling.md](polling.md
 ```
 ## 🚨 WAN DROP
 
-[WAN Drop] Name: gateway uplink 1 | IP: [REDACTED] | VLAN: N/A
+[WAN Drop] Name: router uplink 1 | IP: [REDACTED] | VLAN: N/A
 
-- **Gateway** `[REDACTED]`
+- **router** `[REDACTED]`
 - **Port** `[REDACTED]`
 - **Outcome** `Failed over to remaining uplink`
 - **Uplinks up** `1/2`
 ```
 
-When every uplink is down, the outcome reads `ALL UPLINKS DOWN`. This is the message the planned backup travel router and cellular hotspot are meant to answer.
+When every uplink is down, the outcome reads `ALL UPLINKS DOWN`. This is the message the planned backup portable router and cellular hotspot are meant to answer.
 
 ### Mesh node offline
 **Priority** 4
@@ -85,10 +85,10 @@ First seen on the switch mirror port. Not in the reviewed inventory.
 ## 🛡️ IOT RECONNECT WATCH
 
 - 🔴 **thermostat** absent for 45 min
-- 🟠 **home-automation gateway** holding a link-local address (address request failed)
+- 🟠 **home-automation router** holding a link-local address (address request failed)
 - 🟢 **thermostat** rejoined after 52 min
 
-- **Infrastructure uptime** `gateway up, switch up, access points up`
+- **Infrastructure uptime** `router up, switch up, access points up`
 ```
 
 ### Mesh node connected from outside
@@ -143,8 +143,8 @@ First seen on the switch mirror port. Not in the reviewed inventory.
 
 ☀️ **Internet up** · 2/2 uplinks
 
-- 🟢 **gateway uplink 1** — connected
-- 🟢 **gateway uplink 2** — connected
+- 🟢 **router uplink 1** — connected
+- 🟢 **router uplink 2** — connected
 
 ### 📶 Clients · [REDACTED COUNT]
 - **WLAN** [n]  **LAN** [n]
@@ -200,7 +200,7 @@ Example warning facts (illustrative, not an exact output transcript):
 ```
 Project: ATTENTION — required maintenance evidence is missing or stale
 Fleet: ATTENTION — an expected node has no fresh checked_at observation
-Rave: planned / disabled — interface, authentication and privacy prerequisites missing
+controller adapter: planned / disabled — interface, authentication and privacy prerequisites missing
 ```
 
 ### Hardware overview, 07:20

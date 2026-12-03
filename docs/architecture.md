@@ -6,7 +6,7 @@
 
 | Layer | Purpose | Roles involved |
 |---|---|---|
-| Sense | Collect telemetry, logs and traffic | Edge scouts, edge enforcer, field gateway |
+| Sense | Collect telemetry, logs and traffic | Edge scouts, edge enforcer, field router |
 | Think | Analyse, correlate, decide what needs attention | AI orchestrator |
 | Remember | Keep short-term context and the long-term record | Short-term memory store, long-term archivist |
 | Decide | Approve or deny consequential actions | Mobile approvers |
@@ -17,7 +17,7 @@
 - **LAN first, mesh fallback.** Clients prefer the physical wired network for internal traffic. If the local link fails, they fall back to the encrypted mesh overlay.
 - **One site router per site.** Only designated machines advertise subnet routes. Mobile devices never act as routers, which prevents routing loops.
 - **Isolated sandbox.** Untrusted or unknown devices live on their own network segment, away from servers and workstations.
-- **Direct link to the vault.** Logs and audits travel to the archivist over a dedicated wired link rather than the shared network.
+- **Direct link to the vault.** Logs and audits move to the archivist over a dedicated wired link rather than the shared network.
 
 More detail, including updates and off-site machines: [mesh-and-updates.md](mesh-and-updates.md).
 

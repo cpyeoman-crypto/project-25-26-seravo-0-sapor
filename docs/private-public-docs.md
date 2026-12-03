@@ -2,7 +2,7 @@
 
 ## Two distinct tiers
 
-The private tier describes the actual mesh, farm.net fleet and Seravo-0 deployment:
+The private tier describes the actual mesh, private deployment fleet and Seravo-0 deployment:
 node roles and identities, upstream/downstream connectors, private paths and operational
 conditions. Keep this in an owner-controlled **local/private repository**, outside the
 public checkout. Do not put credentials in Markdown; reference an owner-only secret
@@ -23,7 +23,7 @@ integration remains an explicit deployment task.
 Create three **separate, non-overlapping directories**: private Markdown root, public
 checkout root and local review stage. Private root and stage must be owner-only (0700);
 private Markdown, configuration and redaction map files must be owner-only (0600).
-Symlinks, traversal, insecure private files and writable ancestors are refused.
+Symlinks, parent-directory escape, insecure private files and writable ancestors are refused.
 Do not place the configuration, stage, index, map or private sources in the public
 checkout, its archive or a GitHub attachment.
 
@@ -61,10 +61,8 @@ Use these literal markers in the private Markdown:
 
 ```text
 Public role description.
-<!-- private:start -->
-Private deployment details belong only in this region.
-<!-- private:end -->
-<!-- public-only: Public description replacing omitted operational detail. -->
+
+Public description replacing omitted operational detail.
 ```
 
 Private regions are removed. Public-only text is inserted at its marker. Nesting,
@@ -156,7 +154,7 @@ daily project summary then report **ATTENTION**, not green, when:
 
 The daily summary also refuses healthy publication evidence once its expiry is reached,
 even before the next hourly check. Publication status does not override other failing
-fleet checks or unverified connectors. Rave remains planned/disabled.
+fleet checks or unverified connectors. The controller adapter remains planned/disabled.
 
 ## Risks and residual responsibilities
 

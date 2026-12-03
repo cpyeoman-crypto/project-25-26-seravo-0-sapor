@@ -1,6 +1,6 @@
 # Mesh, local and off-site: how everything connects and updates
 
-The fleet lives on two kinds of path: the **local network** at home, and an **encrypted mesh overlay** (Tailscale) that follows each machine wherever it goes. This page explains how the two work together, how updates of every kind travel, and what happens when a machine is off-site. Tags, access rules, routes, keys, device names and addresses are `[REDACTED]`.
+The fleet lives on two kinds of path: the **local network** at home, and an **encrypted mesh overlay** (Tailscale) that follows each machine wherever it goes. This page explains how the two work together, how updates of every kind move, and what happens when a machine is off-site. Tags, access rules, routes, keys, device names and addresses are `[REDACTED]`.
 
 Status labels: **Active** means in use. **Planned**, **Idea** and **Open** mean not confirmed or not built.
 
@@ -24,20 +24,20 @@ flowchart LR
         Relay["Relay<br/>(only when no direct path exists)"]
     end
     subgraph Away["Off-site"]
-        Laptop["Travelling laptop"]
+        Laptop["Roaming laptop"]
         Phone["Phone (approver)"]
-        Travel["Travel router<br/>(backup, cellular hotspot, planned)"]
+        Portable["Portable router<br/>(backup, cellular hotspot, planned)"]
         Site2["Second site<br/>(planned)"]
     end
     Router -. "mesh" .- Coord
     Hub -. "mesh" .- Coord
     Laptop -. "mesh" .- Coord
     Phone -. "mesh" .- Coord
-    Travel -. "mesh" .- Coord
+    Portable -. "mesh" .- Coord
     Site2 -. "mesh" .- Coord
     Laptop == "direct encrypted tunnel" ==> Hub
     Phone == "direct encrypted tunnel" ==> Hub
-    Travel == "direct or relayed" ==> Relay
+    Portable == "direct or relayed" ==> Relay
     Relay == "relayed tunnel" ==> Hub
 ```
 
@@ -57,7 +57,7 @@ The coordination service only introduces machines to each other. Traffic flows m
 | **Phone as approver** | The phone joins the mesh so the owner can approve actions and read the dashboard from anywhere, with no port opened to the internet. | Active |
 | **Private services over the mesh** | Dashboards, the alert server and the AI interface are reachable only through the mesh, not the public internet. | Active (role level) |
 | **Device approval on join** | A new machine joins in a pending state and works only after the owner approves it. | Planned |
-| **Exit node** | Route a travelling machine's traffic home through the hub on untrusted networks. | Planned |
+| **Exit node** | Route a roaming machine's traffic home through the hub on untrusted networks. | Planned |
 | **Key expiry watch** | Alert before a machine's mesh login expires, so a long-absent laptop does not drop off silently. | Idea |
 | **Mesh file transfer** | Move a file between two of the owner's machines without going through any cloud service. | Idea |
 | **Mesh-native remote shell** | Use the mesh's own identity-based login instead of long-lived SSH keys on machines where that is safer. | Idea |
@@ -78,7 +78,7 @@ If none of these resolve, the machine is marked down and **no work is sent to it
 
 Everything is pushed by the hub or applied in a reviewed window. Clients never pull new code from the open internet on their own.
 
-| Kind of update | How it travels | Status |
+| Kind of update | How it moves | Status |
 |---|---|---|
 | **Scripts, scheduled-job definitions and prompts** | The hub's autosync pushes the reviewed set to each adopted Linux client every 30 minutes, over SSH with a pinned key. Identity is resolved first, so a push never goes to the wrong machine. | Active |
 | **Heartbeats and health** (the other direction) | Each client writes a small health file and the hub collects it over LAN or mesh. A stale file raises one "online but not reporting" alert. | Active |
@@ -104,9 +104,9 @@ Everything is pushed by the hub or applied in a reviewed window. Clients never p
 - **Read before write, dry-run by default.** A sync can print what it would change before it changes anything.
 - **One machine first.** Risky updates (operating system, container images, mesh client) go to one low-risk machine, then wait for it to report healthy before the rest.
 - **Rollback ready.** A copy of what was replaced is kept so a bad update can be undone. Planned for the operating-system window.
-- **Offline is normal.** A sleeping or travelling machine is not an error.
+- **Offline is normal.** A sleeping or roaming machine is not an error.
 - **A blocked sync is an alert.** If a push cannot continue (for example a host key no longer matches), one "SYNC BLOCKED" push says so rather than forcing it.
-- **No secrets in the sync.** Credentials stay in an owner-only file on each machine and never travel with scripts.
+- **No secrets in the sync.** Credentials stay in an owner-only file on each machine and are never copied with scripts.
 - **Approval for the consequential.** Anything that restarts a service or reboots a machine needs the owner's approval, except routine steps inside an approved window.
 
 ## The decision path
@@ -127,7 +127,7 @@ flowchart TD
     Kind -->|no| Done["Probe, heartbeat, sync"]
 ```
 
-## Expanding: a new site or a travelling kit
+## Expanding: a new site or a roaming kit
 
 Planned steps, each with the owner's approval:
 
@@ -165,7 +165,7 @@ A second site is polled by the home hub through the mesh at first. If the link i
 ## Open questions
 
 - Does the 30-minute autosync reach mesh-only clients today, or only LAN-resolved ones?
-- Should a travelling laptop use the home exit node by default, or only on untrusted networks?
+- Should a roaming laptop use the home exit node by default, or only on untrusted networks?
 - Which update schedule suits Windows versus Linux?
 - Should a second site have its own hub from the start?
 - Is a self-hosted coordination service worth running, given the added maintenance?

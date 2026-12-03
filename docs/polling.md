@@ -8,7 +8,7 @@ Nothing in this network is trusted to report on its own. The hub polls, the clie
 
 | Pattern | Direction | Used for |
 |---|---|---|
-| **Hub polls controller** | Hub to network controller (read-only API) | Who is on the network, on which segment, on which access point, signal strength, uplink state, gateway telemetry. |
+| **Hub polls controller** | Hub to network controller (read-only API) | Who is on the network, on which segment, on which access point, signal strength, uplink state, router telemetry. |
 | **Hub probes client** | Hub to client | Is the client reachable, and by which path (LAN, mesh or last-known address)? Wake it if it is allowed to be woken. |
 | **Client heartbeat** | Client to hub | Small health file (load, memory, disk, time) written locally and collected by the hub. Silence means trouble. |
 | **Hub pushes to clients** | Hub to clients | Reviewed scripts, standards and catalog, synced on a schedule over pinned-key SSH. Credentials are never copied. |
@@ -20,7 +20,7 @@ A fifth path runs sideways: the Windows hub watches the switch mirror port and h
 | What is checked | Who checks | How often | Output |
 |---|---|---|---|
 | Client joins and leaves, mesh peers, uplink state | Client alert watcher | Every 2 minutes | Push on change only |
-| Gateway telemetry: bottlenecks and anomalies | Gateway sentinel | Every 3 minutes | Push on change only |
+| router telemetry: bottlenecks and anomalies | router sentinel | Every 3 minutes | Push on change only |
 | Fleet reachability and wake-up | Fleet healer | Every 5 minutes | Push when something recovers or does not |
 | Weak-signal Wi-Fi clients | Signal optimiser (dry-run unless applied) | Every 5 minutes, staged at 15, 30 and 60 minutes | Push on reconnect |
 | IoT reconnect watch | IoT guard | Every 5 minutes | Push when absent, failed, or rejoined |
@@ -90,7 +90,7 @@ sequenceDiagram
 
 - The **internal auditor** and **creative/failover node** do not poll the fleet yet. Their heartbeat watch is planned.
 - The **edge enforcer** will add in-line sandbox logs and mirror telemetry as a second source of truth.
-- The **backup travel router** (see [fleet-clients.md](fleet-clients.md)) will add an uplink-health probe so failover to its cellular hotspot can be tested and reported.
+- The **backup portable router** (see [fleet-clients.md](fleet-clients.md)) will add an uplink-health probe so failover to its cellular hotspot can be tested and reported.
 
 ## Build your own
 

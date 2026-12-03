@@ -24,12 +24,12 @@ These are historical role descriptions, not current observations supplied with t
 | **Dell and other reconditioned laptops** | The golden-master laptop fleet, stamped from one image. |
 | **Windows laptop and Windows PC** | The Windows hub and the Windows fleet node. |
 | **Linux laptop with an NVIDIA GPU** | The mobile medic client. |
-| **TP-Link Omada** | Hardware controller, wired gateway router, managed switch and Wi-Fi access points. |
-| **GL.iNet** (OpenWrt) | Travel router. |
-| **TP-Link travel router** (second unit) | Planned backup router with a cellular hotspot, for failover if the satellite uplink has problems. |
+| **TP-Link Omada** | Hardware controller, wired router router, managed switch and Wi-Fi access points. |
+| **GL.iNet** (OpenWrt) | Portable router. |
+| **TP-Link portable router** (second unit) | Planned backup router with a cellular hotspot, for failover if the satellite uplink has problems. |
 | **Samsung Galaxy** phone and tablet, other Android phone | Mobile approvers; a retired Galaxy phone is the planned quarantine buffer. |
 | **Smartwatch** | Limited, read-only watch client. |
-| **IoT** (floodlights, cameras, plugs, a thermostat, a home-automation gateway, Google Nest speakers, a TV, a printer) | Observed on isolated segments, never trusted. |
+| **IoT** (floodlights, cameras, plugs, a thermostat, a home-automation router, Google Nest speakers, a TV, a printer) | Observed on isolated segments, never trusted. |
 
 Exact models, specifications, serials and hardware identities: `[REDACTED]`.
 
@@ -44,10 +44,10 @@ The reviewed inventory holds about 40 records. Roughly a third are compute, mobi
 | **AI orchestrator** (Seravo-0) | Dell Precision laptop, run headless `[REDACTED: model, specs]` | Linux | Runs the local LLM, the chat front end, the vault and ingest services, the scheduled jobs and the sandbox. Decides, dispatches and records. | **Active** |
 | **Edge scout / operator console** | Dell Precision laptop on a Dell USB-C dock `[REDACTED: model]` | Linux | The operator's day-to-day console. Hosts the Ingress drop folder, a status HUD and the template for new clients. Acts as a mesh subnet router and exit point. | **Active**, remote shell access to it still being fixed |
 | **Windows hub and mirror-port relay** | Windows laptop `[REDACTED: vendor and model]` | Windows | Relays the switch mirror port's neighbour data to the vault and stands in as the controller relay. Also serves as an archive target and mesh exit point, and runs an edge telemetry agent that reports its own health. | **Active, degraded**: remote key authorisation is blocked and latency was seen on the relay path |
-| **Mobile Linux medic client** | Linux laptop with an NVIDIA GPU, travels `[REDACTED: model]` | Linux | Sends telemetry to the orchestrator every five minutes and runs a local watchdog. Restricted by policy: it can report and query but cannot start SSH sessions. | **Active** |
+| **Mobile Linux medic client** | Linux laptop with an NVIDIA GPU, moves `[REDACTED: model]` | Linux | Sends telemetry to the orchestrator every five minutes and runs a local watchdog. Restricted by policy: it can report and query but cannot start SSH sessions. | **Active** |
 | **Windows fleet node** | Windows PC `[REDACTED: model]` | Windows | General fleet member, woken on demand. | **Active, degraded**: offline at last audit, identity record conflicted |
-| **Field gateway (stealth portal)** | Small Linux box | Debian | Subnet router for a remote or travelling LAN. | **Planned / unverified**: in the design roster, not seen in recent audits |
-| **Reconditioned laptop fleet** | Reused Dell laptops of one family | Linux | Stamped from one "golden master" image and one idempotent install script so each client is identical. | **In progress** |
+| **Field router (stealth portal)** | Small Linux box | Debian | Subnet router for a remote or roaming LAN. | **Planned / unverified**: in the design roster, not seen in recent audits |
+| **Reconditioned laptop fleet** | Reused Dell laptops of one family | Linux | Shares a reviewed software baseline, not machine IDs, keys, mesh state or network identities. Any disk image needs offline generalization before attachment; see [safe enrollment](safe-client-enrollment.md). | **In progress** |
 | **Repeat-build laptop** | Reconditioned Dell laptop | Linux | The next machine built from the golden master image. | **Planned** |
 
 ## Network and edge infrastructure
@@ -55,12 +55,12 @@ The reviewed inventory holds about 40 records. Roughly a third are compute, mobi
 | Function | Hardware class | What it does | Status |
 |---|---|---|---|
 | **Network controller** | TP-Link Omada hardware controller | Holds the network's configuration: segments, DHCP, Wi-Fi and access points. | **Active**. Its management API cannot set a few options, so those are set by hand in its web interface. |
-| **Gateway router** | TP-Link Omada wired VPN router | Routing, static routes, firewall rules. | **Active** |
+| **router router** | TP-Link Omada wired VPN router | Routing, static routes, firewall rules. | **Active** |
 | **Switch and access points** | TP-Link Omada managed switch and EAP Wi-Fi access points | Segment the network and carry the mirror port. | **Active**; identities not individually verified by the AI |
-| **Edge enforcer** | Dell OptiPlex micro-PC (candidate), to sit between the uplinks and the gateway | Dual-uplink (satellite plus cellular) firewall, intrusion prevention, DNS filtering, transparent proxy and mirror telemetry. Fails closed. | **Planned**: hardware not yet placed in line |
+| **Edge enforcer** | Dell OptiPlex micro-PC (candidate), to sit between the uplinks and the router | Dual-uplink (satellite plus cellular) firewall, intrusion prevention, DNS filtering, transparent proxy and mirror telemetry. Fails closed. | **Planned**: hardware not yet placed in line |
 | **Controller migration** | Same micro-PC | Moves the controller software into a container on the enforcer so the hardware controller can retire. | **Planned** |
-| **Travel router** | GL.iNet travel router running OpenWrt | Brings a travelling LAN back into the mesh, with failover between uplinks. | **Active, intermittent** |
-| **Backup travel router (cellular failover)** | Second travel router, TP-Link `[REDACTED: model]`, paired with a cellular hotspot `[REDACTED: carrier, plan, SIM]` | Standby uplink if the satellite service has problems. Takes over as the internet path, or feeds the edge enforcer's second uplink, and is probed regularly so failover is known to work before it is needed. | **Planned** (future build) |
+| **Portable router** | GL.iNet portable router running OpenWrt | Brings a roaming LAN back into the mesh, with failover between uplinks. | **Active, intermittent** |
+| **Backup portable router (cellular failover)** | Second portable router, TP-Link `[REDACTED: model]`, paired with a cellular hotspot `[REDACTED: carrier, plan, SIM]` | Standby uplink if the satellite service has problems. Takes over as the internet path, or feeds the edge enforcer's second uplink, and is probed regularly so failover is known to work before it is needed. | **Planned** (future build) |
 
 ## Mobile and wearable clients
 
@@ -81,11 +81,11 @@ The reviewed inventory holds about 40 records. Roughly a third are compute, mobi
 | **Credential vault** | Dedicated drive or host | Recovers a wiped client and reissues its identity. | **Planned** |
 
 ## IoT and sandbox devices
-Security floodlights and cameras, smart plugs, an Emerson Sensi thermostat, a Legrand home-automation gateway, Google Nest smart speakers, a TV and a printer live on isolated segments, served by the TP-Link access points. Streaming boxes and sticks (Roku and Fire TV class) sit on the household segment, not the IoT one. None of these can join the mesh overlay, so the orchestrator watches them from the network side. They are observed, not trusted.
+Security floodlights and cameras, smart plugs, an Emerson Sensi thermostat, a Legrand home-automation router, Google Nest smart speakers, a TV and a printer live on isolated segments, served by the TP-Link access points. Streaming boxes and sticks (Roku and Fire TV class) sit on the household segment, not the IoT one. None of these can join the mesh overlay, so the orchestrator watches them from the network side. They are observed, not trusted.
 
 | Device class | What is watched or managed |
 |---|---|
-| Home-automation gateway | Treated as critical. The IoT guard measures how long it takes to rejoin after a power failure. |
+| Home-automation router | Treated as critical. The IoT guard measures how long it takes to rejoin after a power failure. |
 | Thermostat | Held on a fixed address reservation so its lease does not shuffle. |
 | Floodlights and cameras | The signal optimiser keeps them from clinging to a distant access point. |
 | Streaming boxes, TV, speakers, printer | Presence and join events only. |
@@ -109,12 +109,12 @@ flowchart TB
         Scout["Edge scout / console"]
         Medic["Mobile medic client"]
         Hub["Windows hub<br/>mirror-port relay"]
-        Travel["Travel router"]
-        Backup["Backup travel router<br/>+ cellular hotspot (planned)"]
+        Portable["Portable router"]
+        Backup["Backup portable router<br/>+ cellular hotspot (planned)"]
     end
     subgraph Net["Network"]
         Ctl["Controller"]
-        GW["Gateway + switch + APs"]
+        GW["router + switch + APs"]
         IoT["IoT sandbox segments"]
     end
     Scout -- Ingress drop folder --> Brain
@@ -123,7 +123,7 @@ flowchart TB
     Brain -- poll, read-only --> Ctl
     Hub -. relay if direct path fails .-> Ctl
     Ctl --- GW --- IoT
-    Travel --- GW
+    Portable --- GW
     Backup -. standby uplink, planned .-> GW
     Brain -- bounded repair requests --> Hands
     Brain -- logs, audits --> Vault
@@ -141,7 +141,7 @@ flowchart TB
 - **Outbound scripts.** The orchestrator stages scripts it has reviewed, and a human approves them before they reach clients.
 - **Wake and heal.** A healer checks a client over the LAN, then over the mesh, then wakes it using its registered hardware identity. Only clients marked wake-required are woken, and mobile clients only on explicit request.
 - **Alerts.** Phone notifications fire on a state change only, not on every check.
-- **Backup uplink (planned).** The backup travel router and its cellular hotspot stay idle until the satellite uplink degrades. A health probe will test them on a schedule and report the result, and an urgent alert fires if every uplink is down. See [polling.md](polling.md).
+- **Backup uplink (planned).** The backup portable router and its cellular hotspot stay idle until the satellite uplink degrades. A health probe will test them on a schedule and report the result, and an urgent alert fires if every uplink is down. See [polling.md](polling.md).
 - **Controller access.** The orchestrator talks to the controller directly first, and falls back to a relay through the Windows hub. Certificate checks stay on.
 - **Changes.** Nothing alters the live controller, the inventory or a trust anchor without an explicit apply step and a backup first.
 - **External AI.** Cloud assistants are rate-limited by a token circuit breaker, so a runaway loop cannot spend the budget.

@@ -10,7 +10,7 @@ Diagrams only show roles and flows. Names, addresses, schedules in exact form an
 flowchart TB
     subgraph Field["In the field"]
         Phone["Approver phone<br/>(ntfy app)"]
-        Travel["Travel router"]
+        Portable["Portable router"]
         Backup["Backup router +<br/>cellular hotspot (planned)"]
         Medic["Mobile medic client"]
     end
@@ -19,7 +19,7 @@ flowchart TB
         Cell["Cellular (planned)"]
     end
     subgraph Home["Home network"]
-        GW["Gateway + switch + access points"]
+        GW["router + switch + access points"]
         Ctl["Network controller"]
         IoT["IoT sandbox segment"]
         Scout["Edge scout / console"]
@@ -42,7 +42,7 @@ flowchart TB
     Brain -- "probe" --> WinHub
     WinHub -- "neighbour data" --> Brain
     Medic -- "heartbeat" --> Brain
-    Travel -- "mesh" --> Brain
+    Portable -- "mesh" --> Brain
     Brain --> Ntfy -- "push (outbound HTTPS)" --> Phone
     Phone -- "approve / deny" --> Brain
     Brain -- "bounded repair requests" --> Hands

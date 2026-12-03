@@ -2,7 +2,7 @@
 
 How the network controller's API, the mesh overlay and ntfy fit together. Endpoint paths, addresses, segment IDs, access point names, node names, file names and credentials are `[REDACTED]` or replaced by placeholders.
 
-**Design/private-system description, not a shipped connector.** No Omada API wrapper or controller/Windows relay is included in this public starter kit. The local [project monitor](monitoring-and-protection.md#local-project-maintenance) reads reviewed evidence and cannot establish live controller health by itself. Rave is also planned/disabled; its [missing prerequisites](monitoring-and-protection.md#connectors-and-rave) must be resolved before implementing any adapter.
+**Design/private-system description, not a shipped connector.** No Omada API wrapper or controller/Windows relay is included in this public starter kit. The local [project monitor](monitoring-and-protection.md#local-project-maintenance) reads reviewed evidence and cannot establish live controller health by itself. The controller adapter is also planned/disabled; its [missing prerequisites](monitoring-and-protection.md#controller-connector) must be resolved before implementing any adapter.
 
 ## 1. The controller API as the physical-layer sensor
 
@@ -13,7 +13,7 @@ Small Python wrappers talk to the TP-Link Omada controller through its local API
 | **Client records** | Controller-assigned name, hardware identity, current address and link type (wired or Wi-Fi). |
 | **Network list** | Maps a raw segment ID to its subnet and the name given in the controller, so alerts can say which segment a device is on. |
 | **Wi-Fi telemetry** | Per client: signal strength, a signal-quality level, connected time and the serving access point. |
-| **Gateway WAN status** | Which uplinks are up, whether traffic failed over, or whether every uplink is down. |
+| **router WAN status** | Which uplinks are up, whether traffic failed over, or whether every uplink is down. |
 
 The wrappers are read-only by default. Anything that changes the network needs an explicit apply.
 
@@ -53,7 +53,7 @@ flowchart LR
 
 ## 4. Mesh events bypass the controller
 
-The mesh overlay is read from its own status output, not from the controller. When a remote node joins from outside the site, such as a laptop on another network or the travel router, a separate event is sent. The segment field reads `N/A` because the node is not on a controller-managed segment:
+The mesh overlay is read from its own status output, not from the controller. When a remote node joins from outside the site, such as a laptop on another network or the portable router, a separate event is sent. The segment field reads `N/A` because the node is not on a controller-managed segment:
 
 ```
 [Tailscale Connect] Name: client-a | IP: [REDACTED mesh address] | VLAN: N/A

@@ -42,7 +42,7 @@ Body:     markdown
 | Internet uplink drop | An uplink goes offline. Says whether traffic failed over or all uplinks are down. | **Urgent** |
 | Internet uplink restore | An uplink returns. | Default |
 | Unknown device | Something nobody has seen before shows up, including devices seen only on the switch mirror port. | High |
-| Traffic anomaly / bottleneck | The gateway telemetry watcher sees a spike or a choke point. | Default / High |
+| Traffic anomaly / bottleneck | The router telemetry watcher sees a spike or a choke point. | Default / High |
 | Fleet healing | The healer woke or recovered nodes, and says which are still down. | Default, High if any did not recover |
 | IoT reconnect watch | A watched IoT device is absent too long, failed its address request, or rejoined (with the measured delay). | High |
 | Weak-signal reconnects | The signal optimiser reconnected a weak Wi-Fi client. | Low |

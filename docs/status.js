@@ -8,26 +8,25 @@
       throw new Error("Unexpected public fields");
     }
   }
-  const EVENT_KINDS = ["connect", "disconnect", "node-online", "node-offline", "uplink-drop",
-    "uplink-restore", "new-device", "healing", "watch", "report", "alert", "recovered", "pulse", "test"];
-  const FAKE_IP = /^(?:192\.0\.2|198\.51\.100|203\.0\.113)\./;
-  const IPV6ISH = /\b[0-9A-Fa-f]{1,4}(?::{1,2}[0-9A-Fa-f]{1,4}){3,}\b/g;
-  function maskedText(value, max, singleLine) {
-    if (typeof value !== "string" || [...value].length > max) return false;
-    if (singleLine && /[\r\n]/.test(value)) return false;
-    if (/farm/i.test(value)) return false;
-    for (const ip of value.match(/\b\d{1,3}(?:\.\d{1,3}){3}\b/g) || []) {
-      if (!FAKE_IP.test(ip)) return false;
-    }
-    for (const mac of value.match(/\b[0-9A-Fa-f]{2}(?:[:-][0-9A-Fa-f]{2}){5}\b/g) || []) {
-      if (!mac.toLowerCase().startsWith("02:00:00")) return false;
-    }
-    for (const six of value.match(IPV6ISH) || []) {
-      const lowered = six.toLowerCase();
-      if (!lowered.startsWith("02:00:00") && !lowered.startsWith("2001:db8")) return false;
-    }
-    return true;
-  }
+  const EVENT_ROLES = ["fleet", "hub", "mirror hub", "scout", "mobile", "phone", "travel router",
+    "mesh peer", "iot floodlight", "iot plug", "assistant", "iot thermostat", "printer",
+    "camera", "tv", "iot ac", "iot hub", "ap", "gateway", "switch", "controller", "iot", "client"];
+  const EVENT_SUMMARIES = {
+    connect: "A device connection was recorded.",
+    disconnect: "A device disconnection was recorded.",
+    "node-online": "A managed node reported online.",
+    "node-offline": "A managed node reported offline.",
+    "uplink-drop": "An uplink status change was recorded.",
+    "uplink-restore": "An uplink recovery was recorded.",
+    "new-device": "A device observation requires private review.",
+    healing: "A bounded recovery event was recorded.",
+    watch: "A monitoring event was recorded.",
+    report: "A private operational report was generated.",
+    alert: "A health event requires private review.",
+    recovered: "A recovery was recorded.",
+    pulse: "A managed node reported health status.",
+    test: "A notification test was recorded."
+  };
   function validate(value) {
     exactKeys(value, ["schema_version", "nodes", "incidents"], ["events"]);
     if (value.schema_version !== 1 || !Array.isArray(value.nodes) ||
@@ -56,9 +55,11 @@
       if (!Array.isArray(value.events) || value.events.length > 50) throw new Error("Unsupported public feed");
       for (const row of value.events) {
         exactKeys(row, ["role", "kind", "title", "message", "priority", "age_min"], []);
-        if (!/^[a-z0-9][a-z0-9 -]{0,31}$/.test(row.role) || !EVENT_KINDS.includes(row.kind) ||
-            !maskedText(row.title, 160, true) || row.title.length < 1 ||
-            !maskedText(row.message, 1500, false) ||
+        if (typeof row.role !== "string" || !/^[a-z0-9][a-z0-9 -]{0,31}$/.test(row.role) ||
+            !EVENT_ROLES.includes(row.role.replace(/ [1-9][0-9]*$/, "")) ||
+            typeof row.kind !== "string" || !Object.hasOwn(EVENT_SUMMARIES, row.kind) ||
+            row.title !== `fleet · ${row.kind}` ||
+            (row.message !== "" && row.message !== EVENT_SUMMARIES[row.kind]) ||
             !Number.isInteger(row.priority) || row.priority < 1 || row.priority > 5 ||
             !Number.isInteger(row.age_min) || row.age_min < 0 || row.age_min > 10080) {
           throw new Error("Invalid event");
@@ -130,7 +131,7 @@
     const section = document.getElementById("events");
     if (!rows.length) {
       const empty = document.createElement("p");
-      empty.textContent = "No masked notifications in the published window.";
+      empty.textContent = "No generic event summaries in the published window.";
       section.replaceChildren(empty);
       return;
     }

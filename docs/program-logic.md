@@ -28,7 +28,7 @@ A runnable, simplified version of the same pattern is in the [starter kit](../st
 
 Together they cover the physical network, the overlay and the clients. Any gap between them (a device on the network but not on the overlay, for example) is itself reported. "Complete visibility" is the aim, and the reports list what is not yet covered.
 
-These sources are integration targets, not proof of coverage. The public kit directly reads the local neighbour table and optional Tailscale peer output, probes configured TCP ports and optionally publishes ntfy messages. Controller and Windows agents are not included. Rave is planned/disabled pending the [interface, authentication and privacy prerequisites](monitoring-and-protection.md#connectors-and-rave).
+These sources are integration targets, not proof of coverage. The public kit directly reads the local neighbour table and optional Tailscale peer output, probes configured TCP ports and optionally publishes ntfy messages. Controller and Windows agents are not included. The controller adapter is planned/disabled pending the [interface, authentication and privacy prerequisites](monitoring-and-protection.md#controller-connector).
 
 ## 3. The AI pipeline
 

@@ -13,7 +13,7 @@ Several assistants and models contributed. Each has a written scope, and none ma
 ## Other assistants and models used
 - **Claude Code**, **Codex** and **Continue** work inside the editor. Claude Code also set up the automatic archive of every prompt and reply.
 - **Local models** run on the central node: three sizes of Qwen2.5-Coder, a Llama 3 model, and a custom Seravo-0 model whose instructions confine it to its network-management domain so it does not invent commands.
-- **LiteLLM** acts as a gateway between tools and models, and **Open WebUI** gives a chat front end to the local models.
+- **LiteLLM** acts as a router between tools and models, and **Open WebUI** gives a chat front end to the local models.
 
 ## Handoff rules
 1. Exchange configuration as standard, minified JSON.

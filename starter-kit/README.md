@@ -14,7 +14,7 @@ A small, tested, standard-library-only toolkit that reproduces the core loop of 
 
 It does not include any AI model, network controller integration or the author's real configuration. Start with the [safe adopter workflow](#safe-adopter-workflow) and [INFORMATION_CHECKLIST.md](INFORMATION_CHECKLIST.md), then use [PROMPT_GUIDE.md](PROMPT_GUIDE.md) to review adaptations with an assistant.
 
-**Not deployment proof:** installed units, a matching documentation hash and a configured connector entry do not establish live service health. Missing, invalid or stale required evidence yields `ATTENTION` and a nonzero project-check exit. Rave remains planned/disabled with no verified connector; see [project maintenance](../docs/monitoring-and-protection.md#connectors-and-rave).
+**Not deployment proof:** installed units, a matching documentation hash and a configured connector entry do not establish live service health. Missing, invalid or stale required evidence yields `ATTENTION` and a nonzero project-check exit. The controller adapter remains planned/disabled with no verified connector; see [project maintenance](../docs/monitoring-and-protection.md#controller-connector).
 
 Read [SCRIPT_GUIDE.txt](SCRIPT_GUIDE.txt) for every Python/shell script's blocks, inputs, outputs, prerequisites and side effects.
 
@@ -50,7 +50,7 @@ tests/                       standard-library unittest checks
 
 ## Safe adopter workflow
 
-For private mesh/farm.net/Seravo-0 knowledge, follow the
+For private mesh/private deployment/Seravo-0 knowledge, follow the
 [two-tier documentation workflow](../docs/private-public-docs.md).
 `python3 fleetctl.py docs --help` lists the local-only `stage`, `apply`, `check` and
 `index` actions. Private publishing configuration is separate from adopter userconfig;
@@ -61,7 +61,7 @@ Review the [threat model](../docs/monitoring-and-protection.md#adopter-threat-mo
 
 **Every `x-…` identifying value below is masked and explicitly non-operational.** Replace it privately; never run the examples unchanged. `hub`/`client` and the default unit prefix `fleet` are public role/default labels.
 
-1. **Choose names and paths before installing.** Kit name, unit prefix, hub/client labels and node name must match `^[a-z][a-z0-9-]{0,31}$`. Default settings are kit/prefix `fleet`, installation `~/fleet-kit`, role `hub`, labels `hub`/`client`. Use a distinct prefix and directory for a separate installation; prefixes name units such as `fleet-poll.timer`. The destination must be strictly below the target user's home, absolute or `~/`-relative, without spaces, traversal, symlinks or writable ancestors. Client operations require an explicitly chosen `--node-name`; a kit label is not device identity.
+1. **Choose names and paths before installing.** Kit name, unit prefix, hub/client labels and node name must match `^[a-z][a-z0-9-]{0,31}$`. Default settings are kit/prefix `fleet`, installation `~/fleet-kit`, role `hub`, labels `hub`/`client`. Use a distinct prefix and directory for a separate installation; prefixes name units such as `fleet-poll.timer`. The destination must be strictly below the target user's home, absolute or `~/`-relative, without spaces, parent-directory escape, symlinks or writable ancestors. Client operations require an explicitly chosen `--node-name`; a kit label is not device identity.
 2. **Initialise private choices** from `starter-kit/`:
 
    ```sh
@@ -160,7 +160,7 @@ Use the [maintenance contract](../docs/monitoring-and-protection.md#local-projec
 
 The private `config/maintenance.json` copy is ignored, not automatically loaded. The checker defaults to `config/maintenance.example.json`; select the private copy explicitly with `--config` and update the installed project service's arguments to match.
 
-Follow the [manual evidence-authoring workflow](../docs/monitoring-and-protection.md#authoring-evidence-without-automatic-approval): `snapshot(repo)` supplies a checkout fingerprint and **candidate**, not approved, Markdown digests. Record real check outcomes/times against that fingerprint. Evidence connectors are keyed `ntfy` and `rave`; the sorted summary calls them connector-1 and connector-2. Rave remaining planned necessarily means `ATTENTION`/exit 1 and prevents daily `ALL GREEN`, even after the other checks pass.
+Follow the [manual evidence-authoring workflow](../docs/monitoring-and-protection.md#authoring-evidence-without-automatic-approval): `snapshot(repo)` supplies a checkout fingerprint and **candidate**, not approved, Markdown digests. Record real check outcomes/times against that fingerprint. Evidence uses the exact software keys in the supplied maintenance policy; public summaries number connectors instead of naming hosts. The unimplemented controller adapter remaining planned necessarily means `ATTENTION`/exit 1 and prevents daily `ALL GREEN`, even after the other checks pass.
 
 The local checker writes `state/project_status.json`; daily reporting consumes it through `--project-state` and checks expected fleet members through `--manifest`. Each poll records node `checked_at`. Missing, partial, malformed or stale fleet/project evidence prevents an all-green report, even if the hub's own metrics look fine.
 
