@@ -44,5 +44,6 @@ hardware tests. Use an authorized LAN relay for remote wake, not public UDP
 forwarding. Avoid shutdown, reconnect or forced roaming without a recovery path.
 
 Keep task requests, outcomes, code provenance and recovery material private.
-Public reports should use fixed generic summaries rather than redacted copies
-of operational logs.
+Public notification mirrors may preserve recognized task and issue details,
+with names and network identities replaced by roles or device types.
+Exclude credentials, private links, approval codes and arbitrary private logs.
