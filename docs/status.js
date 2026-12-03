@@ -84,7 +84,8 @@
           !Number.isInteger(row.priority) || row.priority < 1 || row.priority > 5) {
         throw new Error("Invalid incident");
       }
-      if ("review_stage" in row && !Object.hasOwn(REVIEW_STAGES, row.review_stage)) {
+      if ("review_stage" in row && (typeof row.review_stage !== "string" ||
+          !Object.hasOwn(REVIEW_STAGES, row.review_stage))) {
         throw new Error("Invalid review stage");
       }
       if ("detail" in row) validateEvent(row.detail);

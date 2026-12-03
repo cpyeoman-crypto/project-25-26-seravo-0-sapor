@@ -35,6 +35,7 @@ assert.equal(validate({...valid,events:[detail]}).events[0], detail);
 const reviewed = {...valid.incidents[0], review_stage:"follow_up", detail};
 assert.equal(validate({...valid,incidents:[reviewed]}).incidents[0], reviewed);
 assert.throws(() => validate({...valid,incidents:[{...reviewed,review_stage:"execute"}]}));
+assert.throws(() => validate({...valid,incidents:[{...reviewed,review_stage:["follow_up"]}]}));
 assert.throws(() => validate({...valid,incidents:[{...reviewed,detail:{...detail,message:"peer ::1"}}]}));
 assert.throws(() => validate({...valid,events:Array(51).fill(event)}));
 console.log("Public schema: accepted valid rows; rejected private fields, injection and invalid metrics.");
