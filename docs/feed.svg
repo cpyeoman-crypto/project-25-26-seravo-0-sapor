@@ -9,7 +9,7 @@
 <rect x="18" y="146" width="744" height="90" rx="10" fill="#1b293d"/>
 <rect x="18" y="146" width="5" height="90" rx="2.5" fill="#ffc266"/>
 <text x="36" y="172" font-family="system-ui,sans-serif" font-size="15" font-weight="bold" fill="#e8edf5">🔧 fleet · FLEET HEALING · 0 recovered, 1 still down</text>
-<text x="36" y="194" font-family="system-ui,sans-serif" font-size="12.5" fill="#bac8dc">fleet - priority 4 - 25 min ago</text>
+<text x="36" y="194" font-family="system-ui,sans-serif" font-size="12.5" fill="#bac8dc">fleet - priority 4 - 30 min ago</text>
 <text x="36" y="218" font-family="system-ui,sans-serif" font-size="12" fill="#d5deeb">## 🔧 FLEET HEALING · 0 recovered, 1 still down - ❌ mesh worker did not recover; automatic WoL stoppe</text>
 <rect x="18" y="246" width="744" height="90" rx="10" fill="#1b293d"/>
 <rect x="18" y="246" width="5" height="90" rx="2.5" fill="#62d69a"/>
