@@ -230,6 +230,7 @@ The real build is described only by what each part does. Anything that could hel
 | Document | What's in it |
 |---|---|
 | [docs/fleet-clients.md](docs/fleet-clients.md) | Every client: hardware class, role, interactions and status |
+| [Fleet monitoring update](docs/fleet-monitoring-update.md) | Reviewed private-deployment client enrollment, diagnostic recovery, diagram and limits |
 | [docs/ntfy-alerts.md](docs/ntfy-alerts.md) | How the network talks to the phone: message format, priorities, retries |
 | [docs/command-bridge.md](docs/command-bridge.md) | Private text-command approvals, incident acknowledgment, verification status and known limitations; voice remains planned |
 | [docs/polling.md](docs/polling.md) | How every client is polled, found by identity, and how often |
