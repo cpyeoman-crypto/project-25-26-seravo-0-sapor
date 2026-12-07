@@ -4,12 +4,12 @@
 <rect x="18" y="46" width="744" height="90" rx="10" fill="#1b293d"/>
 <rect x="18" y="46" width="5" height="90" rx="2.5" fill="#6ea8e0"/>
 <text x="36" y="72" font-family="system-ui,sans-serif" font-size="15" font-weight="bold" fill="#e8edf5">🔧 fleet · WEAK-SIGNAL RECONNECTS · 0 sent</text>
-<text x="36" y="94" font-family="system-ui,sans-serif" font-size="12.5" fill="#bac8dc">fleet - priority 2 - 0 min ago</text>
+<text x="36" y="94" font-family="system-ui,sans-serif" font-size="12.5" fill="#bac8dc">fleet - priority 2 - 5 min ago</text>
 <text x="36" y="118" font-family="system-ui,sans-serif" font-size="12" fill="#d5deeb">## 📶 WEAK-SIGNAL RECONNECTS · 0 sent - ✅ iot floodlight recovered: -73 dBm on ap after 1 reconnect(s</text>
 <rect x="18" y="146" width="744" height="90" rx="10" fill="#1b293d"/>
 <rect x="18" y="146" width="5" height="90" rx="2.5" fill="#6ea8e0"/>
 <text x="36" y="172" font-family="system-ui,sans-serif" font-size="15" font-weight="bold" fill="#e8edf5">🔧 fleet · WEAK-SIGNAL RECONNECTS · 1 sent</text>
-<text x="36" y="194" font-family="system-ui,sans-serif" font-size="12.5" fill="#bac8dc">fleet - priority 2 - 5 min ago</text>
+<text x="36" y="194" font-family="system-ui,sans-serif" font-size="12.5" fill="#bac8dc">fleet - priority 2 - 10 min ago</text>
 <text x="36" y="218" font-family="system-ui,sans-serif" font-size="12" fill="#d5deeb">## 📶 WEAK-SIGNAL RECONNECTS · 1 sent - 🔁 client (stage 1/3, up 19m≥15m, -77 dBm, ap 2) *fleet · hub </text>
 <rect x="18" y="246" width="744" height="90" rx="10" fill="#1b293d"/>
 <rect x="18" y="246" width="5" height="90" rx="2.5" fill="#62d69a"/>
