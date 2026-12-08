@@ -4,17 +4,17 @@
 <rect x="18" y="46" width="744" height="90" rx="10" fill="#1b293d"/>
 <rect x="18" y="46" width="5" height="90" rx="2.5" fill="#6ea8e0"/>
 <text x="36" y="72" font-family="system-ui,sans-serif" font-size="15" font-weight="bold" fill="#e8edf5">🔧 fleet · WEAK-SIGNAL RECONNECTS · 0 sent</text>
-<text x="36" y="94" font-family="system-ui,sans-serif" font-size="12.5" fill="#bac8dc">fleet - priority 2 - 10 min ago</text>
+<text x="36" y="94" font-family="system-ui,sans-serif" font-size="12.5" fill="#bac8dc">fleet - priority 2 - 15 min ago</text>
 <text x="36" y="118" font-family="system-ui,sans-serif" font-size="12" fill="#d5deeb">## 📶 WEAK-SIGNAL RECONNECTS · 0 sent - 📍 iot floodlight settled: best -76 dBm on ap (still -76 dBm n</text>
 <rect x="18" y="146" width="744" height="90" rx="10" fill="#1b293d"/>
 <rect x="18" y="146" width="5" height="90" rx="2.5" fill="#62d69a"/>
 <text x="36" y="172" font-family="system-ui,sans-serif" font-size="15" font-weight="bold" fill="#e8edf5">🟢 fleet · Standard WLAN Connect</text>
-<text x="36" y="194" font-family="system-ui,sans-serif" font-size="12.5" fill="#bac8dc">client 5 - priority 3 - 20 min ago</text>
+<text x="36" y="194" font-family="system-ui,sans-serif" font-size="12.5" fill="#bac8dc">client 5 - priority 3 - 25 min ago</text>
 <text x="36" y="218" font-family="system-ui,sans-serif" font-size="12" fill="#d5deeb">## 🟢 Standard WLAN Connect [WLAN Connect] Name: client 5 | IP: client 5 | VLAN: X - **MAC** `client </text>
 <rect x="18" y="246" width="744" height="90" rx="10" fill="#1b293d"/>
 <rect x="18" y="246" width="5" height="90" rx="2.5" fill="#6ea8e0"/>
 <text x="36" y="272" font-family="system-ui,sans-serif" font-size="15" font-weight="bold" fill="#e8edf5">🔧 fleet · WEAK-SIGNAL RECONNECTS · 1 sent</text>
-<text x="36" y="294" font-family="system-ui,sans-serif" font-size="12.5" fill="#bac8dc">fleet - priority 2 - 30 min ago</text>
+<text x="36" y="294" font-family="system-ui,sans-serif" font-size="12.5" fill="#bac8dc">fleet - priority 2 - 35 min ago</text>
 <text x="36" y="318" font-family="system-ui,sans-serif" font-size="12" fill="#d5deeb">## 📶 WEAK-SIGNAL RECONNECTS · 1 sent - 🔁 iot floodlight (stage 3/3, up 64m≥60m, -77 dBm, ap) *fleet </text>
 <text x="24" y="364" font-family="system-ui,sans-serif" font-size="11" fill="#7f8ea6">identities and authorization masked - full text in live view - freshness not certified</text>
 </svg>
