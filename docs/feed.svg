@@ -9,7 +9,7 @@
 <rect x="18" y="146" width="744" height="90" rx="10" fill="#1b293d"/>
 <rect x="18" y="146" width="5" height="90" rx="2.5" fill="#62d69a"/>
 <text x="36" y="172" font-family="system-ui,sans-serif" font-size="15" font-weight="bold" fill="#e8edf5">📡 fleet · Tailscale Disconnect</text>
-<text x="36" y="194" font-family="system-ui,sans-serif" font-size="12.5" fill="#bac8dc">scout - priority 3 - 15 min ago</text>
+<text x="36" y="194" font-family="system-ui,sans-serif" font-size="12.5" fill="#bac8dc">scout - priority 3 - 20 min ago</text>
 <text x="36" y="218" font-family="system-ui,sans-serif" font-size="12" fill="#d5deeb">## 🔓 Tailscale Disconnect [Tailscale Disconnect] Name: scout | IP: scout | VLAN: N/A - **Mesh** `tai</text>
 <rect x="18" y="246" width="744" height="90" rx="10" fill="#1b293d"/>
 <rect x="18" y="246" width="5" height="90" rx="2.5" fill="#62d69a"/>
