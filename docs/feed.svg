@@ -4,7 +4,7 @@
 <rect x="18" y="46" width="744" height="90" rx="10" fill="#1b293d"/>
 <rect x="18" y="46" width="5" height="90" rx="2.5" fill="#62d69a"/>
 <text x="36" y="72" font-family="system-ui,sans-serif" font-size="15" font-weight="bold" fill="#e8edf5">🔴 fleet · Standard WLAN Disconnect</text>
-<text x="36" y="94" font-family="system-ui,sans-serif" font-size="12.5" fill="#bac8dc">mobile - priority 3 - 30 min ago</text>
+<text x="36" y="94" font-family="system-ui,sans-serif" font-size="12.5" fill="#bac8dc">mobile - priority 3 - 35 min ago</text>
 <text x="36" y="118" font-family="system-ui,sans-serif" font-size="12" fill="#d5deeb">## 🔴 Standard WLAN Disconnect [WLAN Disconnect] Name: mobile | IP: network address | VLAN: X - **MAC</text>
 <rect x="18" y="146" width="744" height="90" rx="10" fill="#1b293d"/>
 <rect x="18" y="146" width="5" height="90" rx="2.5" fill="#62d69a"/>
